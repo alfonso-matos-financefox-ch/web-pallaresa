@@ -840,3 +840,21 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
     margin-bottom: 16px;
     display: inline-block;
 }
+
+/* ---------- Joc Churros vs. Chips (portada) ---------- */
+.app-juego {
+    display: flex; align-items: center; gap: 20px;
+    max-width: 640px; margin: 8px auto 24px; padding: 18px 22px;
+    background: var(--cream); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+}
+.app-juego img { width: 80px; height: 80px; border-radius: 16px; border: 1px solid var(--gold-soft); flex-shrink: 0; }
+.app-juego .eyebrow { font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--chocolate); }
+.app-juego .app-juego-titol { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--chocolate-dark); margin: 2px 0 4px; line-height: 1.1; }
+.app-juego p { margin: 0 0 8px; font-size: 0.98rem; color: var(--ink-soft); }
+.app-juego .app-juego-accio { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0 0; }
+.app-juego .btn { padding: 8px 18px; font-size: 0.85rem; }
+.app-juego-nota { font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft); }
+@media (max-width: 600px) {
+    .app-juego { align-items: flex-start; gap: 14px; padding: 16px; margin: 0 auto 16px; }
+    .app-juego img { width: 64px; height: 64px; border-radius: 13px; }
+}
