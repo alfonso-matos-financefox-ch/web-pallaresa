@@ -63,4 +63,6 @@ finally:
     srv.terminate()
 for e in err: print("ERROR", e)
 print(f"{len(paginas)} páginas, {len(FILAS)} filas, idiomas {ACT}, {len(err)} errores")
+import subprocess, pathlib
+if subprocess.run([sys.executable, '-I', str(pathlib.Path(__file__).with_name('comprobar_camarero.py'))]).returncode: err = 1
 sys.exit(1 if err else 0)

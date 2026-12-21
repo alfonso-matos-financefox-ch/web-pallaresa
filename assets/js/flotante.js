@@ -8,15 +8,15 @@
   var DIAS = 30;
 
   var TEXTOS = {
-    ca: { frase: 'Churros vs. Chips: cambrers cíborgs defensen el carrer de Petritxol a cop de xurros.', boto: 'Descobreix el joc', tancar: 'Tanca', etiqueta: 'Joc de la casa', nova: "s'obre en una pestanya nova" },
-    es: { frase: 'Churros vs. Chips: camareros cíborgs defienden la calle de Petritxol a golpe de churros.', boto: 'Descubre el juego', tancar: 'Cerrar', etiqueta: 'Juego de la casa', nova: 'se abre en una pestaña nueva' },
-    en: { frase: 'Churros vs. Chips: cyborg waiters defend Carrer de Petritxol armed with churros.', boto: 'Discover the game', tancar: 'Close', etiqueta: 'Our own game', nova: 'opens in a new tab' },
-    fr: { frase: 'Churros vs. Chips\u00a0: des serveurs cyborgs défendent la rue Petritxol à coups de churros.', boto: 'Découvrir le jeu', tancar: 'Fermer', etiqueta: 'Notre propre jeu', nova: "s’ouvre dans un nouvel onglet" },
-    de: { frase: 'Churros vs. Chips: Cyborg-Kellner verteidigen die Carrer de Petritxol mit Churros.', boto: 'Zum Spiel', tancar: 'Schließen', etiqueta: 'Unser eigenes Spiel', nova: 'öffnet in einem neuen Tab' },
-    it: { frase: 'Churros vs. Chips: camerieri cyborg difendono la via Petritxol a colpi di churros.', boto: 'Scopri il gioco', tancar: 'Chiudi', etiqueta: 'Un gioco tutto nostro', nova: 'si apre in una nuova scheda' },
-    ja: { frase: 'Churros vs. Chips：サイボーグのウェイターたちがチュロスでペトリチョル通りを守ります。', boto: 'ゲームを見る', tancar: '閉じる', etiqueta: '当店オリジナルゲーム', nova: '新しいタブで開きます' },
-    ko: { frase: 'Churros vs. Chips: 사이보그 웨이터들이 추로스로 Petritxol 거리를 지킵니다.', boto: '게임 알아보기', tancar: '닫기', etiqueta: '저희가 직접 만든 게임', nova: '새 탭에서 열립니다' },
-    zh: { frase: 'Churros vs. Chips：赛博格服务员用吉事果保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
+    ca: { frase: 'Churros vs. Chips: el cambrer de La Pallaresa defensa el carrer de Petritxol a cop de xurros.', boto: 'Descobreix el joc', tancar: 'Tanca', etiqueta: 'Joc de la casa', nova: "s'obre en una pestanya nova" },
+    es: { frase: 'Churros vs. Chips: el camarero de La Pallaresa defiende la calle de Petritxol a golpe de churros.', boto: 'Descubre el juego', tancar: 'Cerrar', etiqueta: 'Juego de la casa', nova: 'se abre en una pestaña nueva' },
+    en: { frase: 'Churros vs. Chips: La Pallaresa\u2019s waiter defends Carrer de Petritxol armed with churros.', boto: 'Discover the game', tancar: 'Close', etiqueta: 'Our own game', nova: 'opens in a new tab' },
+    fr: { frase: 'Churros vs. Chips\u00a0: le serveur de La Pallaresa défend la rue Petritxol à coups de churros.', boto: 'Découvrir le jeu', tancar: 'Fermer', etiqueta: 'Notre propre jeu', nova: "s’ouvre dans un nouvel onglet" },
+    de: { frase: 'Churros vs. Chips: der Kellner von La Pallaresa verteidigt die Carrer de Petritxol mit Churros.', boto: 'Zum Spiel', tancar: 'Schließen', etiqueta: 'Unser eigenes Spiel', nova: 'öffnet in einem neuen Tab' },
+    it: { frase: 'Churros vs. Chips: il cameriere della Pallaresa difende la via Petritxol a colpi di churros.', boto: 'Scopri il gioco', tancar: 'Chiudi', etiqueta: 'Un gioco tutto nostro', nova: 'si apre in una nuova scheda' },
+    ja: { frase: 'Churros vs. Chips：La Pallaresaのウェイターがチュロスでペトリチョル通りを守ります。', boto: 'ゲームを見る', tancar: '閉じる', etiqueta: '当店オリジナルゲーム', nova: '新しいタブで開きます' },
+    ko: { frase: 'Churros vs. Chips: La Pallaresa의 웨이터가 추로스로 Petritxol 거리를 지킵니다.', boto: '게임 알아보기', tancar: '닫기', etiqueta: '저희가 직접 만든 게임', nova: '새 탭에서 열립니다' },
+    zh: { frase: 'Churros vs. Chips：La Pallaresa的服务员用吉事果保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
   };
   var RUTA = { ca: 'ca', es: 'es', en: 'en', fr: 'en', de: 'en', it: 'en', ja: 'en', ko: 'en', zh: 'en' };  // el juego solo tiene ca/es/en
 
