@@ -35,6 +35,9 @@ for fila in FILAS:
             if dict((b, a) for a, b in ls) != {l: fila[l] for l in ACT}: err.append(f"{u}: selector de idioma incompleto")
         if "utm_campaign=menu" not in t: err.append(f"{u}: falta el enlace al juego del menú (utm_campaign=menu)")
         if fila["ca"] == "/" and "utm_campaign=portada" not in t: err.append(f"{u}: falta la tarjeta del juego en portada")
+        if lang != "en":
+            for pat in ('aria-label="Home"', 'hl=en&', 'hl=en"', 'aria-hidden="true">New<', '>80 years<'):
+                if pat in t: err.append(f"{u}: resto en inglés: {pat}")
         if lang not in ("ca", "es") and "churrosvschips.com/" in t and "churrosvschips.com/en/" not in t: err.append(f"{u}: enlace al juego no apunta a /en/")
 sm = (RAIZ / "sitemap.xml").read_text()
 for loc in re.findall(r"<loc>([^<]+)</loc>", sm):
