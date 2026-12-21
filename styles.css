@@ -855,6 +855,18 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
 .app-juego .btn { padding: 8px 18px; font-size: 0.85rem; }
 .app-juego-nota { font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft); }
 @media (max-width: 600px) {
-    .app-juego { align-items: flex-start; gap: 14px; padding: 16px; margin: 0 auto 16px; }
+    /* Sense fons ni marge lateral: icona i text alineats amb el text de la pàgina */
+    .app-juego { align-items: flex-start; gap: 14px; padding: 16px 0; margin: 0 auto 16px; background: transparent; }
     .app-juego img { width: 64px; height: 64px; border-radius: 13px; }
+}
+
+/* ---------- Menú: secció del joc amb etiqueta «Nou» ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.nav-nou {
+    display: inline-block; background: #C62828; color: #fff;
+    font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1;
+    text-transform: uppercase; padding: 3px 6px 2px; border-radius: 999px; margin-left: 4px; vertical-align: 0.1em;
+}
+@media (max-width: 768px) {
+    .nav-nou { font-size: 0.75rem; }
 }
