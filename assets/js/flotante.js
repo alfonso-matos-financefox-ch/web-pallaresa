@@ -16,7 +16,7 @@
     it: { frase: 'Churros vs. Chips: camerieri cyborg difendono la via Petritxol a colpi di churros.', boto: 'Scopri il gioco', tancar: 'Chiudi', etiqueta: 'Un gioco tutto nostro', nova: 'si apre in una nuova scheda' },
     ja: { frase: 'Churros vs. Chips：サイボーグのウェイターたちがチュロスでペトリチョル通りを守ります。', boto: 'ゲームを見る', tancar: '閉じる', etiqueta: '当店オリジナルゲーム', nova: '新しいタブで開きます' },
     ko: { frase: 'Churros vs. Chips: 사이보그 웨이터들이 추로스로 Petritxol 거리를 지킵니다.', boto: '게임 알아보기', tancar: '닫기', etiqueta: '저희가 직접 만든 게임', nova: '새 탭에서 열립니다' },
-    zh: { frase: 'Churros vs. Chips：赛博格服务员用西班牙油条保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
+    zh: { frase: 'Churros vs. Chips：赛博格服务员用吉事果保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
   };
   var RUTA = { ca: 'ca', es: 'es', en: 'en', fr: 'en', de: 'en', it: 'en', ja: 'en', ko: 'en', zh: 'en' };  // el juego solo tiene ca/es/en
 
