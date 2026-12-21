@@ -9,11 +9,12 @@ activos = [l for l in IDIOMAS if all((RAIZ / fichero(f[l])).exists() for f in FI
 def bloque_hreflang(f):
     ls = [f'<link rel="alternate" hreflang="{l}" href="{DOM}{f[l]}">' for l in activos]
     return "\n".join(ls + [f'<link rel="alternate" hreflang="x-default" href="{DOM}{f["ca"]}">'])
+ETIQ = {"ca": "Idioma", "es": "Idioma", "en": "Language", "fr": "Langue", "de": "Sprache", "it": "Lingua", "ja": "言語", "ko": "언어", "zh-Hans": "语言"}
 def selector(f, actual):
     items = "".join(
         f'<li><a href="{f[l]}" lang="{l}" hreflang="{l}"' + (' aria-current="true"' if l == actual else "") + f'>{NOMBRE[l]}</a></li>'
         for l in activos)
-    return (f'<!--sel-idioma--><details class="lang-sel"><summary><span class="sr-only">Idioma · Language: </span>'
+    return (f'<!--sel-idioma--><details class="lang-sel"><summary><span class="sr-only">{ETIQ[actual]}: </span>'
             f'{CORTO[actual]}</summary><ul>{items}</ul></details><!--/sel-idioma-->')
 n = 0
 for f in FILAS:
