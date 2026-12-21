@@ -1,7 +1,6 @@
 """Mapa de páginas equivalentes ca | es | en (rutas desde la raíz del sitio)."""
 import re, pathlib
 DOM = "https://www.granjaixocolaterialapallaresa.com"
-SPEC = pathlib.Path(__file__).resolve().parent.parent / ".revision-en/spec.md"
 TRIOS = [
  ("/", "/es.html", "/en.html"),
  ("/historia.html", "/historia-es.html", "/history-en.html"),
