@@ -33,6 +33,7 @@ for fila in FILAS:
         else:
             ls = re.findall(r'<a href="([^"]+)" lang="([^"]+)"', sel.group(1))
             if dict((b, a) for a, b in ls) != {l: fila[l] for l in ACT}: err.append(f"{u}: selector de idioma incompleto")
+        if "flotante.js" not in t: err.append(f"{u}: falta la tarjeta flotante (flotante.js)")
         if "utm_campaign=menu" not in t: err.append(f"{u}: falta el enlace al juego del menú (utm_campaign=menu)")
         if fila["ca"] == "/" and "utm_campaign=portada" not in t: err.append(f"{u}: falta la tarjeta del juego en portada")
         if lang != "en":
