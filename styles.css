@@ -872,3 +872,24 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
 @media (max-width: 768px) {
     .nav-nou { font-size: 0.75rem; }
 }
+
+/* ---------- Selector de idioma (9 idiomas, desplegable sin JS) ---------- */
+.lang-sel { position: relative; }
+.lang-sel summary { list-style: none; cursor: pointer; color: var(--gold); padding: 2px 4px; white-space: nowrap; }
+.lang-sel summary::-webkit-details-marker { display: none; }
+.lang-sel summary::after { content: " ▾"; color: var(--parchment); opacity: 0.75; }
+.lang-sel[open] summary::after { content: " ▴"; }
+.lang-sel ul {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 200; margin: 0; padding: 6px 0; list-style: none;
+    background: #2b1a17; border: 1px solid rgba(201, 162, 39, 0.4); border-radius: 6px; min-width: 150px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); letter-spacing: 0; text-transform: none;
+}
+.lang-sel li a { display: block; padding: 8px 16px; font-size: 0.9rem; opacity: 0.9; }
+.lang-sel li a:hover, .lang-sel li a:focus { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+.lang-sel li a[aria-current] { color: var(--gold); opacity: 1; }
+
+/* ---------- CJK: fuentes del sistema (sin descargas) ---------- */
+:lang(ja) { --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif; --font-body: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; --font-ui: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; }
+:lang(ko) { --font-display: 'AppleMyungjo', 'Nanum Myeongjo', 'Noto Serif KR', serif; --font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; word-break: keep-all; }
+:lang(zh-Hans) { --font-display: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+html:lang(ja), html:lang(ko), html:lang(zh-Hans) { line-height: 1.85; }
