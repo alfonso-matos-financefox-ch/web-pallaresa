@@ -1,0 +1,98 @@
+/* Tarjeta flotante del juego Churros vs. Chips (campaña hasta el 31-01-2027).
+   Para añadir un idioma: rellena su entrada en TEXTOS (sin ella, se usa el inglés). */
+(function () {
+  'use strict';
+
+  var FIN = new Date('2027-02-01T00:00:00+01:00'); // se apaga sola después del 31-01-2027
+  var CLAVE = 'pallaresa-flotante-juego';
+  var DIAS = 30;
+
+  var TEXTOS = {
+    ca: { frase: 'Churros vs. Chips: cambrers cíborgs defensen el carrer de Petritxol a cop de xurros.', boto: 'Descobreix el joc', tancar: 'Tanca', etiqueta: 'Joc de la casa', nova: "s'obre en una pestanya nova" },
+    es: { frase: 'Churros vs. Chips: camareros cíborgs defienden la calle de Petritxol a golpe de churros.', boto: 'Descubre el juego', tancar: 'Cerrar', etiqueta: 'Juego de la casa', nova: 'se abre en una pestaña nueva' },
+    en: { frase: 'Churros vs. Chips: cyborg waiters defend Carrer de Petritxol armed with churros.', boto: 'Discover the game', tancar: 'Close', etiqueta: 'Our own game', nova: 'opens in a new tab' },
+    fr: null, de: null, it: null, ja: null, ko: null, zh: null
+  };
+  var RUTA = { ca: 'ca', es: 'es', en: 'en', fr: 'fr', de: 'de', it: 'it', ja: 'ja', ko: 'ko', zh: 'zh' };
+
+  if (new Date() >= FIN) return;
+  try {
+    var hasta = parseInt(localStorage.getItem(CLAVE) || '0', 10);
+    if (hasta && Date.now() < hasta) return;
+  } catch (e) { return; }
+
+  var lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  var t = TEXTOS[lang] || TEXTOS.en;
+  var ruta = TEXTOS[lang] ? RUTA[lang] : 'en';
+  var url = 'https://churrosvschips.com/' + ruta + '/?utm_source=pallaresa&utm_medium=web&utm_campaign=flotante';
+
+  var css =
+    '.cvc-flot{position:fixed;z-index:900;left:12px;right:12px;bottom:12px;max-width:380px;margin-left:auto;' +
+    'display:flex;gap:12px;align-items:center;padding:12px 40px 12px 12px;background:#F5E9D7;color:#2B1F16;' +
+    'border:1px solid #C9A961;border-radius:12px;box-shadow:0 6px 24px rgba(43,31,22,.25);' +
+    'font:15px/1.35 Lora,Georgia,serif;transform:translateY(0);opacity:1;transition:transform .35s ease,opacity .35s ease}' +
+    '.cvc-flot.cvc-oculta{transform:translateY(120%);opacity:0}' +
+    '.cvc-flot img{width:56px;height:56px;border-radius:12px;flex:none}' +
+    '.cvc-flot p{margin:0 0 8px}' +
+    '.cvc-flot .cvc-btn{display:inline-block;padding:7px 14px;border-radius:999px;background:#5D4037;color:#fff;' +
+    'font:600 14px/1.2 Inter,-apple-system,sans-serif;text-decoration:none}' +
+    '.cvc-flot .cvc-btn:hover{background:#3E2723}' +
+    '.cvc-flot .cvc-x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;' +
+    'color:#5a4a3a;font-size:22px;line-height:1;cursor:pointer;border-radius:50%}' +
+    '.cvc-flot a:focus-visible,.cvc-flot .cvc-x:focus-visible{outline:3px solid #6B2737;outline-offset:2px}' +
+    '@media (min-width:700px){.cvc-flot{right:20px;bottom:20px;left:auto}}' +
+    '@media (prefers-reduced-motion:reduce){.cvc-flot{transition:none}}';
+
+  var mostrada = false;
+  function mostrar() {
+    if (mostrada) return;
+    mostrada = true;
+    window.removeEventListener('scroll', alScroll);
+
+    var st = document.createElement('style');
+    st.textContent = css;
+    document.head.appendChild(st);
+
+    var caja = document.createElement('aside');
+    caja.className = 'cvc-flot cvc-oculta';
+    caja.setAttribute('role', 'complementary');
+    caja.setAttribute('aria-label', t.etiqueta);
+    caja.innerHTML =
+      '<img src="/assets/img/churros-vs-chips-icon.webp" alt="" width="56" height="56" decoding="async">' +
+      '<div><p></p><a class="cvc-btn" target="_blank" rel="noopener"></a></div>' +
+      '<button type="button" class="cvc-x">\u00d7</button>';
+    caja.querySelector('p').textContent = t.frase;
+    var a = caja.querySelector('a');
+    a.href = url;
+    a.textContent = t.boto;
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = ' Churros vs. Chips (' + t.nova + ')';
+    a.appendChild(sr);
+    var x = caja.querySelector('.cvc-x');
+    x.setAttribute('aria-label', t.tancar);
+
+    function cerrar(devolverFoco) {
+      try { localStorage.setItem(CLAVE, String(Date.now() + DIAS * 864e5)); } catch (e) {}
+      document.removeEventListener('keydown', alTeclado);
+      var dentro = caja.contains(document.activeElement);
+      caja.parentNode && caja.parentNode.removeChild(caja);
+      if (dentro && devolverFoco) document.body.focus();
+    }
+    function alTeclado(ev) { if (ev.key === 'Escape' || ev.key === 'Esc') cerrar(true); }
+    x.addEventListener('click', function () { cerrar(true); });
+    a.addEventListener('click', function () { cerrar(false); });
+    document.addEventListener('keydown', alTeclado);
+
+    document.body.appendChild(caja);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { caja.classList.remove('cvc-oculta'); }); });
+  }
+  function alScroll() { if (window.scrollY > 400) mostrar(); }
+
+  function arrancar() {
+    setTimeout(mostrar, 4000);
+    window.addEventListener('scroll', alScroll, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);
+  else arrancar();
+})();
