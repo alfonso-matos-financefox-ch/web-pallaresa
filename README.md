@@ -4,7 +4,7 @@ Web oficial de la **Granja La Pallaresa**, xocolateria tradicional al carrer de 
 
 - **En línia:** https://www.granjaixocolaterialapallaresa.com
 - **Stack:** HTML estàtic pur + CSS, sense build, sense dependències. Hostat a GitHub Pages.
-- **Idiomes:** Català (canònic), castellà (sufix `-es`, blog a `blog/es/`) i anglès (sufix `-en`, blog a `blog/en/`). Mapa de parelles a `tools/idiomas.py`; comprova-ho amb `python3 tools/comprobar_idiomas.py`.
+- **Idiomes:** català (canònic), castellà (`-es`), anglès (`-en`), francès (`-fr`), alemany (`-de`), italià (`-it`), japonès (`-ja`), coreà (`-ko`) i xinès simplificat (`-zh`); blog a `blog/<idioma>/`. Mapa a `tools/idiomas.py`; després de tocar pàgines, `python3 tools/aplicar_idiomas.py` (hreflang, selector, sitemap) i `python3 tools/comprobar_idiomas.py`.
 
 ---
 
