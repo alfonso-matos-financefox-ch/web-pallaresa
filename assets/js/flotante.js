@@ -1,4 +1,4 @@
-/* Tarjeta flotante del juego Churros vs. Chips (campaña hasta el 31-01-2027).
+/* Tarjeta flotante del juego La resistencia churrera (campaña hasta el 31-01-2027).
    Para añadir un idioma: rellena su entrada en TEXTOS (sin ella, se usa el inglés). */
 (function () {
   'use strict';
@@ -8,15 +8,15 @@
   var DIAS = 30;
 
   var TEXTOS = {
-    ca: { frase: 'Churros vs. Chips: el cambrer de La Pallaresa defensa el carrer de Petritxol a cop de xurros.', boto: 'Descobreix el joc', tancar: 'Tanca', etiqueta: 'Joc de la casa', nova: "s'obre en una pestanya nova" },
-    es: { frase: 'Churros vs. Chips: el camarero de La Pallaresa defiende la calle de Petritxol a golpe de churros.', boto: 'Descubre el juego', tancar: 'Cerrar', etiqueta: 'Juego de la casa', nova: 'se abre en una pestaña nueva' },
-    en: { frase: 'Churros vs. Chips: La Pallaresa\u2019s waiter defends Carrer de Petritxol armed with churros.', boto: 'Discover the game', tancar: 'Close', etiqueta: 'Our own game', nova: 'opens in a new tab' },
-    fr: { frase: 'Churros vs. Chips\u00a0: le serveur de La Pallaresa défend la rue Petritxol à coups de churros.', boto: 'Découvrir le jeu', tancar: 'Fermer', etiqueta: 'Notre propre jeu', nova: "s’ouvre dans un nouvel onglet" },
-    de: { frase: 'Churros vs. Chips: der Kellner von La Pallaresa verteidigt die Carrer de Petritxol mit Churros.', boto: 'Zum Spiel', tancar: 'Schließen', etiqueta: 'Unser eigenes Spiel', nova: 'öffnet in einem neuen Tab' },
-    it: { frase: 'Churros vs. Chips: il cameriere della Pallaresa difende la via Petritxol a colpi di churros.', boto: 'Scopri il gioco', tancar: 'Chiudi', etiqueta: 'Un gioco tutto nostro', nova: 'si apre in una nuova scheda' },
-    ja: { frase: 'Churros vs. Chips：La Pallaresaのウェイターがチュロスでペトリチョル通りを守ります。', boto: 'ゲームを見る', tancar: '閉じる', etiqueta: '当店オリジナルゲーム', nova: '新しいタブで開きます' },
-    ko: { frase: 'Churros vs. Chips: La Pallaresa의 웨이터가 추로스로 Petritxol 거리를 지킵니다.', boto: '게임 알아보기', tancar: '닫기', etiqueta: '저희가 직접 만든 게임', nova: '새 탭에서 열립니다' },
-    zh: { frase: 'Churros vs. Chips：La Pallaresa的服务员用吉事果保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
+    ca: { frase: 'La resistencia churrera: el cambrer de La Pallaresa defensa el carrer de Petritxol a cop de xurros.', boto: 'Descobreix el joc', tancar: 'Tanca', etiqueta: 'Joc de la casa', nova: "s'obre en una pestanya nova" },
+    es: { frase: 'La resistencia churrera: el camarero de La Pallaresa defiende la calle de Petritxol a golpe de churros.', boto: 'Descubre el juego', tancar: 'Cerrar', etiqueta: 'Juego de la casa', nova: 'se abre en una pestaña nueva' },
+    en: { frase: 'Churro Uprising: La Pallaresa\u2019s waiter defends Carrer de Petritxol armed with churros.', boto: 'Discover the game', tancar: 'Close', etiqueta: 'Our own game', nova: 'opens in a new tab' },
+    fr: { frase: 'Churro Uprising\u00a0: le serveur de La Pallaresa défend la rue Petritxol à coups de churros.', boto: 'Découvrir le jeu', tancar: 'Fermer', etiqueta: 'Notre propre jeu', nova: "s’ouvre dans un nouvel onglet" },
+    de: { frase: 'Churro Uprising: der Kellner von La Pallaresa verteidigt die Carrer de Petritxol mit Churros.', boto: 'Zum Spiel', tancar: 'Schließen', etiqueta: 'Unser eigenes Spiel', nova: 'öffnet in einem neuen Tab' },
+    it: { frase: 'Churro Uprising: il cameriere della Pallaresa difende la via Petritxol a colpi di churros.', boto: 'Scopri il gioco', tancar: 'Chiudi', etiqueta: 'Un gioco tutto nostro', nova: 'si apre in una nuova scheda' },
+    ja: { frase: 'Churro Uprising：La Pallaresaのウェイターがチュロスでペトリチョル通りを守ります。', boto: 'ゲームを見る', tancar: '閉じる', etiqueta: '当店オリジナルゲーム', nova: '新しいタブで開きます' },
+    ko: { frase: 'Churro Uprising: La Pallaresa의 웨이터가 추로스로 Petritxol 거리를 지킵니다.', boto: '게임 알아보기', tancar: '닫기', etiqueta: '저희가 직접 만든 게임', nova: '새 탭에서 열립니다' },
+    zh: { frase: 'Churro Uprising：La Pallaresa的服务员用吉事果保卫 Petritxol 街。', boto: '了解这款游戏', tancar: '关闭', etiqueta: '我们自己的游戏', nova: '在新标签页中打开' }
   };
   var RUTA = { ca: 'ca', es: 'es', en: 'en', fr: 'en', de: 'en', it: 'en', ja: 'en', ko: 'en', zh: 'en' };  // el juego solo tiene ca/es/en
 
@@ -29,7 +29,8 @@
   var lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
   var t = TEXTOS[lang] || TEXTOS.en;
   var ruta = TEXTOS[lang] ? RUTA[lang] : 'en';
-  var url = 'https://churrosvschips.com/' + ruta + '/?utm_source=pallaresa&utm_medium=web&utm_campaign=flotante';
+  var NOM = ruta === 'en' ? 'Churro Uprising' : 'La resistencia churrera'; // el nombre no se traduce al catalán
+  var url = 'https://laresistenciachurrera.com/' + ruta + '/?utm_source=pallaresa&utm_medium=web&utm_campaign=flotante';
 
   var css =
     '.cvc-flot{position:fixed;z-index:900;left:12px;right:12px;bottom:12px;max-width:380px;margin-left:auto;' +
@@ -72,7 +73,7 @@
     a.textContent = t.boto;
     var sr = document.createElement('span');
     sr.className = 'sr-only';
-    sr.textContent = ' Churros vs. Chips (' + t.nova + ')';
+    sr.textContent = ' ' + NOM + ' (' + t.nova + ')';
     a.appendChild(sr);
     var x = caja.querySelector('.cvc-x');
     x.setAttribute('aria-label', t.tancar);

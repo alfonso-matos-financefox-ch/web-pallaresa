@@ -39,7 +39,7 @@ for fila in FILAS:
         if lang != "en":
             for pat in ('aria-label="Home"', 'hl=en&', 'hl=en"', 'aria-hidden="true">New<', '>80 years<'):
                 if pat in t: err.append(f"{u}: resto en inglés: {pat}")
-        if lang not in ("ca", "es") and "churrosvschips.com/" in t and "churrosvschips.com/en/" not in t: err.append(f"{u}: enlace al juego no apunta a /en/")
+        if lang not in ("ca", "es") and "laresistenciachurrera.com/" in t and "laresistenciachurrera.com/en/" not in t: err.append(f"{u}: enlace al juego no apunta a /en/")
 sm = (RAIZ / "sitemap.xml").read_text()
 for loc in re.findall(r"<loc>([^<]+)</loc>", sm):
     if not (RAIZ / fichero(loc[len(DOM):])).exists(): err.append(f"sitemap: no existe {loc}")
