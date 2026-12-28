@@ -936,3 +936,6 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
 :lang(ko) { --font-display: 'AppleMyungjo', 'Nanum Myeongjo', 'Noto Serif KR', serif; --font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; word-break: keep-all; }
 :lang(zh-Hans) { --font-display: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
 html:lang(ja), html:lang(ko), html:lang(zh-Hans) { line-height: 1.85; }
+
+.foto-credit { margin: 0; }
+.foto-credit figcaption { font-family: var(--font-ui); font-size: 0.75rem; color: var(--ink-soft); margin-top: 8px; }
