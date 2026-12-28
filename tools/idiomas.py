@@ -41,6 +41,9 @@ for ca, es, en, fr, de, it, asia in _BASE:
     for l in ("ja", "ko", "zh-Hans"): f[l] = _url(l, asia, blog)
     FILAS.append(f)
 TRIOS = [(f["ca"], f["es"], f["en"]) for f in FILAS]  # compatibilidad
+# Páginas que de momento solo existen en catalán (el selector lleva al índice del diario de cada idioma).
+SOLO_CA = [f"/blog/2027/01/{s}.html" for s in ("una-breu-historia", "els-cambrers", "parets", "del-japo-a-tiktok", "el-suis", "el-nom-del-carrer")]
+FILA_BLOG = next(f for f in FILAS if f["ca"] == "/blog/")
 def fichero(url):
     p = url.lstrip("/")
     return (p + "index.html") if (p == "" or p.endswith("/")) else p

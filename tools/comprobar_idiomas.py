@@ -5,14 +5,14 @@ de todos + x-default (recíproco), canonical propio, lang correcto, selector de 
 (3) cada <loc> del sitemap existe; (4) ningún enlace interno da 404 (servidor local http.server)."""
 import sys, re, pathlib, subprocess, time, urllib.request, urllib.error, urllib.parse, socket
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "tools")); from idiomas import FILAS, IDIOMAS, DOM, fichero
+sys.path.insert(0, str(RAIZ / "tools")); from idiomas import FILAS, IDIOMAS, DOM, SOLO_CA, fichero
 import os
 # IDIOMAS_PARCIAL=1: solo se exigen los idiomas con todas sus páginas (para ramas a medias).
 ACT = [l for l in IDIOMAS if not os.environ.get("IDIOMAS_PARCIAL") or all((RAIZ / fichero(f[l])).exists() for f in FILAS)]
 err = []
 paginas = [p for p in RAIZ.rglob("*.html") if ".git" not in p.parts and not any(x.startswith(".") for x in p.relative_to(RAIZ).parts)]
 def es_redir(t): return 'http-equiv="refresh"' in t
-mapeadas = {fichero(f[l]) for f in FILAS for l in IDIOMAS}
+mapeadas = {fichero(f[l]) for f in FILAS for l in IDIOMAS} | {fichero(u) for u in SOLO_CA}
 for p in paginas:
     r = p.relative_to(RAIZ).as_posix(); t = p.read_text(encoding="utf-8")
     if es_redir(t): continue
