@@ -219,7 +219,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
 }
 .anniv-badge:hover { opacity: 1; transform: scale(1.05); }
 .anniv-badge img { width: 100%; height: 100%; }
-@media (max-width: 640px) { .anniv-badge { width: 48px; height: 48px; bottom: 14px; right: 14px; } }
+@media (max-width: 768px) { .anniv-badge { display: none; } } /* tapava text i botons; la cinta i el menú ja ho diuen */
 
 /* ---------- Hero ---------- */
 .hero {
