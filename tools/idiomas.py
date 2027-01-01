@@ -29,6 +29,12 @@ _BASE = [
  ("/blog/2026/04/petritxol-1292.html", "/blog/es/2026/04/petritxol-1292.html", "/blog/en/2026/04/petritxol-1292.html", "2026/04/petritxol-1292", "2026/04/petritxol-1292", "2026/04/petritxol-1292", "2026/04/petritxol-1292"),
  ("/blog/2026/05/lleteria.html", "/blog/es/2026/05/lecheria.html", "/blog/en/2026/05/dairy-bar.html", "2026/05/cremerie", "2026/05/milchbar", "2026/05/latteria", "2026/05/dairy-bar"),
  ("/blog/2026/05/paviment-2005.html", "/blog/es/2026/05/pavimento-2005.html", "/blog/en/2026/05/pavement-2005.html", "2026/05/pave-2005", "2026/05/pflaster-2005", "2026/05/pavimento-2005", "2026/05/pavement-2005"),
+ ("/blog/2027/01/una-breu-historia.html", "/blog/es/2027/01/una-breve-historia.html", "/blog/en/2027/01/a-brief-history.html", "2027/01/une-breve-histoire", "2027/01/eine-kurze-geschichte", "2027/01/una-breve-storia", "2027/01/a-brief-history"),
+ ("/blog/2027/01/els-cambrers.html", "/blog/es/2027/01/los-camareros.html", "/blog/en/2027/01/the-waiters.html", "2027/01/les-serveurs", "2027/01/die-kellner", "2027/01/i-camerieri", "2027/01/the-waiters"),
+ ("/blog/2027/01/parets.html", "/blog/es/2027/01/las-paredes.html", "/blog/en/2027/01/the-walls.html", "2027/01/les-murs", "2027/01/die-waende", "2027/01/le-pareti", "2027/01/the-walls"),
+ ("/blog/2027/01/del-japo-a-tiktok.html", "/blog/es/2027/01/de-japon-a-tiktok.html", "/blog/en/2027/01/from-japan-to-tiktok.html", "2027/01/du-japon-a-tiktok", "2027/01/von-japan-zu-tiktok", "2027/01/dal-giappone-a-tiktok", "2027/01/from-japan-to-tiktok"),
+ ("/blog/2027/01/el-suis.html", "/blog/es/2027/01/el-suizo.html", "/blog/en/2027/01/the-suis.html", "2027/01/le-suis", "2027/01/der-suis", "2027/01/il-suis", "2027/01/the-suis"),
+ ("/blog/2027/01/el-nom-del-carrer.html", "/blog/es/2027/01/el-nombre-de-la-calle.html", "/blog/en/2027/01/the-street-name.html", "2027/01/le-nom-de-la-rue", "2027/01/der-strassenname", "2027/01/il-nome-della-via", "2027/01/the-street-name"),
 ]
 def _url(lang, slug, blog):
     s = SUF[lang]
@@ -41,6 +47,9 @@ for ca, es, en, fr, de, it, asia in _BASE:
     for l in ("ja", "ko", "zh-Hans"): f[l] = _url(l, asia, blog)
     FILAS.append(f)
 TRIOS = [(f["ca"], f["es"], f["en"]) for f in FILAS]  # compatibilidad
+# Páginas que de momento solo existen en catalán (el selector lleva al índice del diario de cada idioma).
+SOLO_CA = []
+FILA_BLOG = next(f for f in FILAS if f["ca"] == "/blog/")
 def fichero(url):
     p = url.lstrip("/")
     return (p + "index.html") if (p == "" or p.endswith("/")) else p

@@ -16,6 +16,7 @@
     --ink-soft: #5a4a3a;
     --gold: #C9A961;
     --gold-soft: #B8935A;
+    --gold-text: #7A5A20; /* or llegible sobre pergamí (AA) */
     --claret: #6B2737;
     --shadow: rgba(43, 31, 22, 0.10);
     --shadow-soft: rgba(43, 31, 22, 0.06);
@@ -218,7 +219,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
 }
 .anniv-badge:hover { opacity: 1; transform: scale(1.05); }
 .anniv-badge img { width: 100%; height: 100%; }
-@media (max-width: 640px) { .anniv-badge { width: 48px; height: 48px; bottom: 14px; right: 14px; } }
+@media (max-width: 768px) { .anniv-badge { display: none; } } /* tapava text i botons; la cinta i el menú ja ho diuen */
 
 /* ---------- Hero ---------- */
 .hero {
@@ -276,7 +277,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     margin-bottom: 12px;
 }
 .intro-block p {
@@ -394,7 +395,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.72rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     font-style: normal;
     margin-bottom: 8px;
 }
@@ -437,7 +438,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.76rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     margin-bottom: 14px;
 }
 .product-hero h1 { margin-bottom: 20px; font-weight: 500; }
@@ -546,7 +547,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     font-weight: 600;
     display: block;
     margin-bottom: 6px;
@@ -573,7 +574,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.74rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     margin-bottom: 6px;
     display: block;
 }
@@ -593,13 +594,17 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     margin-bottom: 12px;
 }
 .blog-post h1 { margin-bottom: 16px; font-weight: 500; }
-.blog-post .hero-img { max-width: 760px; margin: 0 auto 40px; border-radius: 2px; box-shadow: 0 8px 24px var(--shadow); }
-.blog-post article { max-width: var(--reading-max); margin: 0 auto; padding: 0 24px; }
-.blog-post article > p:first-of-type::first-letter {
+.blog-post .signatura { margin: 20px 0 0; font-size: 1.1rem; color: var(--ink-soft); }
+.blog-post .signatura strong { font-weight: 600; color: var(--ink); }
+.blog-post .signatura .traduccio { font-size: 0.9rem; font-style: italic; }
+.blog-post .hero-img { width: 100%; max-width: 760px; margin: 0 auto 40px; border-radius: 2px; box-shadow: 0 8px 24px var(--shadow); }
+.blog-post article, .blog-post .post-body { max-width: var(--reading-max); margin: 0 auto; padding: 0 24px; }
+.blog-post article > p:first-of-type::first-letter,
+.blog-post .post-body > p:first-of-type::first-letter {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 4rem;
@@ -608,7 +613,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     padding: 6px 10px 0 0;
     color: var(--claret);
 }
-.blog-post article p { font-size: 1.1rem; margin-bottom: 1.3em; }
+.blog-post article p, .blog-post .post-body p { font-size: 1.1rem; margin-bottom: 1.3em; }
 .blog-post .post-footer {
     max-width: var(--reading-max);
     margin: 48px auto 0;
@@ -622,6 +627,46 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     flex-wrap: wrap;
     gap: 16px;
 }
+
+.lede { font-style: italic; color: var(--ink-soft); font-size: 1.15rem; max-width: 560px; margin: 0 auto; }
+.credit { font-size: 0.95rem; color: var(--ink-soft); margin: 12px 0 0; }
+.blog-post .post-body h2 { font-size: 1.7rem; margin: 2em 0 0.5em; text-wrap: balance; }
+.blog-post .post-body sup { line-height: 0; }
+.blog-post .post-body + .hero-img { margin-top: 40px; }
+.post-fonts { max-width: var(--reading-max); margin: 48px auto 0; padding: 0 24px; font-size: 0.92rem; color: var(--ink-soft); }
+.post-fonts h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+.post-fonts ul { list-style: none; margin: 0; padding: 0; }
+.post-fonts li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.blog-post .post-footer a { border: none; padding: 6px 0; }
+
+/* Diari: portada per capítols */
+.diari-destacat {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin: 48px 0 0;
+    border: none;
+    color: inherit;
+}
+.diari-destacat img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; }
+.diari-destacat h2 { margin-bottom: 12px; }
+.diari-destacat p { color: var(--ink-soft); }
+.diari-destacat:hover { color: inherit; }
+.diari-destacat:hover h2 { color: var(--claret); }
+.diari-capitol { max-width: 720px; margin: 88px auto 0; }
+.diari-capitol h2 { margin-bottom: 4px; }
+.diari-capitol .capitol-intro { color: var(--ink-soft); font-style: italic; margin: 0; }
+.diari-capitol .blog-list { margin-top: 28px; }
+.blog-card.sense-foto { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+    .diari-destacat { grid-template-columns: 1fr; gap: 20px; }
+    .diari-capitol { margin-top: 64px; }
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--claret); outline-offset: 3px; }
+.topbar a:focus-visible, .topbar summary:focus-visible, .visit a:focus-visible, .site-footer a:focus-visible { outline-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -651,7 +696,7 @@ strong { font-weight: 600; color: var(--chocolate-dark); }
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--cream);
-    opacity: 0.55;
+    opacity: 0.8;
     margin-top: 24px;
 }
 .site-footer a { color: var(--gold); border: none; }
@@ -802,8 +847,9 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
     /* Blog post */
     .blog-post { padding: 40px 0; }
     .blog-post header { margin-bottom: 24px; }
-    .blog-post article p { font-size: 1.05rem; }
-    .blog-post article > p:first-of-type::first-letter { font-size: 3rem; padding: 4px 8px 0 0; }
+    .blog-post article p, .blog-post .post-body p { font-size: 1.05rem; }
+    .blog-post article > p:first-of-type::first-letter,
+.blog-post .post-body > p:first-of-type::first-letter { font-size: 3rem; padding: 4px 8px 0 0; }
     .blog-post .hero-img { margin: 0 auto 24px; border-radius: 0; }
 
     /* Footer */
@@ -837,7 +883,7 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
     font-size: 0.82rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold-soft);
+    color: var(--gold-text);
     font-weight: 500;
     margin-bottom: 16px;
     display: inline-block;
@@ -893,3 +939,6 @@ body.no-anniversary .topbar .container { justify-content: flex-end; }
 :lang(ko) { --font-display: 'AppleMyungjo', 'Nanum Myeongjo', 'Noto Serif KR', serif; --font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; word-break: keep-all; }
 :lang(zh-Hans) { --font-display: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; --font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
 html:lang(ja), html:lang(ko), html:lang(zh-Hans) { line-height: 1.85; }
+
+.foto-credit { margin: 0; }
+.foto-credit figcaption { font-family: var(--font-ui); font-size: 0.75rem; color: var(--ink-soft); margin-top: 8px; }
