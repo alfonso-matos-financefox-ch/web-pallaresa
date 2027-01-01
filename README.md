@@ -62,7 +62,7 @@ web-pallaresa/
 │   └── es/2026/04/*.html      Entrades en castellà per mes
 │
 ├── assets/
-│   └── svg/                   Crest 80 anys, favicon, fleuron decoratiu
+│   └── svg/                   Crest 80 anys, icona del web, fleuron decoratiu
 │
 └── [imatges].webp             Fotos de la casa, plats i façana (al root)
 ```
